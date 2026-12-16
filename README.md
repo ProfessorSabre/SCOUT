@@ -29,11 +29,14 @@ calibrations/              Per-site calibration registry (includes a real worked
 datasets/PBED/             Training dataset config (images sourced separately, see its README)
 frame_extraction_tools/    Video-to-frames utilities for building/expanding training data
 tests/                     Synthetic checks for every stage (python tests/run_all.py)
+THRESHOLD_GUIDE.md         Best practices for drawing a site's entry and exit thresholds
 ```
 
 ## Getting started
 
 See [SETUP.md](SETUP.md) for environment setup (Python version, PyTorch/CUDA install, dependencies) and a quick smoke test.
+
+Planning cameras for a site? [THRESHOLD_GUIDE.md](THRESHOLD_GUIDE.md) covers where to draw entry and exit thresholds relative to each camera's view, and when to use a line or an area. The threshold editor it describes isn't in this repository yet.
 
 Typical workflow, once set up (the same steps for one camera or many):
 
