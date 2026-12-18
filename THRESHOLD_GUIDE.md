@@ -1,131 +1,106 @@
-# Drawing Entry and Exit Thresholds: Best Practices
+# Drawing Entry and Exit Thresholds
 
 *SPACE Lab, Purdue University Department of Horticulture and Landscape Architecture. December 2026.*
 
-*The threshold map editor and edge processing described here are in development and will be added to this repository once they have been validated. The guide is shared now to support camera planning and site review.*
+*The threshold editor and edge processing described here are in development and will be added to this repository once they have been validated. The guide is shared now to support camera planning and site review.*
 
-Entry and exit thresholds tell SCOUT where people can arrive at and leave a site. A person receives an ID when they cross an entry threshold and keeps that ID until they leave through an exit. Anyone who appears in the middle of the site is therefore treated as someone already present who was temporarily lost from view (behind a tree, a wall, or another person) and not as a new visitor. Accurate paths, dwell times, and visitor counts all depend on these thresholds being placed well.
+Thresholds tell SCOUT where people come into a site and where they leave it. A person gets an ID when they come in through a threshold and keeps it until they leave through one. Anyone who seems to appear in the middle of the site is treated as someone who was already there and was briefly hidden, behind a tree, a wall, or another person, rather than as a new visitor. Paths, time on site, and visitor counts all depend on the thresholds.
 
-Thresholds are drawn once per site on the camera views map, after the cameras have been calibrated and a sample of footage has been processed. They should be drawn for every site, including those with a single camera or with cameras that fully overlap.
+Every site needs thresholds, including sites with one camera.
 
-## Quick reference
+## The short version
 
-| Situation | What to draw |
-|---|---|
-| People walk in or out through the side of a camera's view | A line, 1 to 2 m (3 to 6 ft) **inside** the edge of the view |
-| People approach from far away (down a street, across a lawn or parking lot) | An area, from the far limit of People Seen to just inside the dashed 60 px line |
-| A camera's picture ends partway along a path, short of the street or building it leads to | An area, from that street or building to 2 m (6 ft) inside the edge of the picture |
-| Building door, gate, or stair | A line across the full opening, on the ground in front of it |
-| Bus stop, parking bay, or drop-off zone | An area covering only where people get in and out |
-| Two camera views meet inside the site | Nothing |
-| A location that no camera can see | Nothing, as it will never record anyone |
+1. **Draw where people really come and go.** Doors, gates, paths, street corners, the edges of lawns and plazas. Draw on the aerial photo by eye. Nothing needs to be measured.
+2. **Let SCOUT check them.** After some footage has been processed, the editor compares your thresholds with where the cameras actually first and last saw people, and suggests changes as orange dashed outlines.
+3. **Accept or reject each suggestion, then save.** You stay in charge: nothing changes unless you accept it. Each threshold gets one suggestion at most. Once you accept one, SCOUT leaves that threshold alone, so you never have to keep re-adjusting.
 
-## Start with the map
+## Line or area?
 
-The camera views map shows several layers for each camera, and each answers a different question.
+**A line** is for a narrow way in, where everyone crosses at about the same spot: a door, a gate, a path, a gap in a hedge, a stair. *If you could tie a ribbon across it, use a line.*
 
-- **View** is the ground that the camera frame covers. It does not account for trees, walls, or parked vehicles.
-- **People Seen** is where the camera actually detected people. This is the most important layer for placing thresholds. Where View and People Seen disagree, trust People Seen, unless the sample was too short for anyone to have walked there.
-- **60 px (dashed)** marks where a person is large enough to be recognized by appearance.
-- **Track starts** show where the system first picked people up. Clusters of red points are the best evidence of where people truly arrive.
+**An area** is for a wide way in, where people arrive anywhere along an edge or from several directions at once: a street corner, the edge of a lawn, plaza, or parking lot, a bus stop. *If people spread out as they arrive, use an area.*
 
-## Where to place a line relative to the camera view
+When you are unsure, use an area.
 
-**Draw lines slightly inside the edge of the camera view.** A line 1 to 2 m inside the edge, with the default 3 m band, performed best in our test footage.
+## Eight common situations
 
-![Threshold placement relative to the camera view](guide_figures/threshold_placement.png)
+![How to draw thresholds in eight common situations](guide_figures/threshold_cases.png)
 
-| Line position (3 m band) | Arrivals recorded | Departures recorded |
+1. **Door or gate.** Draw a line across the whole opening, on the ground just in front of it.
+2. **Path or gap in a hedge.** Draw a line from one edge of the path to the other, and a little past both edges, so people who cut the corner are caught.
+3. **Open edge.** Where people step off a lawn or out of a parking lot anywhere along its length, draw an area along the whole edge.
+4. **Street corner.** Draw an area over the whole corner where people step up from the crossings, not a line across one crossing.
+5. **A camera's picture ends before the entrance.** Draw at the real entrance anyway. SCOUT will notice that people are first seen farther in and suggest a shape that reaches them (see *Reading SCOUT's suggestions* below).
+6. **Seats near an entrance.** Keep benches, tables, café seating, and lawns where people sit out of areas. Someone sitting inside an area who is briefly hidden can be counted as leaving and coming back as a new person.
+7. **Where two cameras' views meet.** Draw nothing there. SCOUT hands people from one camera to the next on its own.
+8. **Every way in and out.** The thresholds should close around the site, with gaps only where nobody can pass, such as a building wall or a fence. Include informal routes: worn paths across a lawn, gaps in a hedge. A missed way in leaves real visitors without an entry; a missed way out leaves people "on site" after they have gone.
+
+## A few more rules
+
+- **Draw only where a camera can see.** On the editor's map, *People seen* shows where the cameras actually picked people up. A threshold where nobody was seen will never record anyone, and the editor warns you while you draw it.
+- **Draw each entrance once,** even when several cameras can see it. Thresholds belong to the site, not to a camera.
+- **Make thresholds two-way** unless people really can only go one way (a one-way turnstile, for example).
+- **Name each threshold after the place,** for example "Library North Door" or "State St West". The names appear in the data and in every map and chart made from it.
+- **Use the clean imagery.** In Indiana, choose *Indiana orthophotos 2021–2024* in the imagery list. The "most recent" option currently shows colored noise in some places.
+
+## Reading SCOUT's suggestions
+
+![A suggestion in the threshold editor](guide_figures/threshold_suggestion_example.png)
+
+After footage has been processed, open the editor again. Each threshold that is missing people gets a note in the *Suggested adjustments* list and, where SCOUT can fix it, an orange dashed outline on the map.
+
+| The editor says | What it means | What to do |
 |---|---|---|
-| 2 m outside the view | 0% | 0% |
-| On the edge | 94% | 98% |
-| **1 m inside** | **100%** | **100%** |
-| **2 m inside** | **100%** | **100%** |
-| 3 to 5 m inside | 100% | 100%, but more ground is lost |
+| "No change needed" | The cameras first and last saw people on this threshold. | Nothing. |
+| "Cameras first or last saw *N* people just inside it … Suggested shape catches …" | People are being picked up a few steps past your threshold, usually because the camera's picture ends there or something blocks the view. | Click **Show** to look at it. **Accept** if the orange outline covers ground people pass through on their way in or out. **Reject** if it covers a place people use for something else, or reaches farther into the site than a way in really goes. |
+| "… Left out a place where *N* people stayed." | SCOUT found seating or a standing spot and kept it out of the suggestion. | Usually accept. |
+| "SCOUT already adjusted this one." | You accepted a suggestion for it before. | Nothing. If it still looks wrong, redraw it by hand. |
+| "… most of that ground is where people sit or stand … Check it by hand." | People are missed here, but the ground they appear on is also where people spend time, so SCOUT won't suggest a shape. | Look at the footage. If people are coming in from somewhere you haven't drawn, add a threshold there. If the seating sits right at the entrance, leave the threshold as drawn. |
 
-*Based on 225 arrivals and 222 departures through the sides of five camera views at two Purdue sites.*
+After accepting suggestions you can still drag any corner. Save the file when you are done, and process the footage again to see the result.
 
-- **Outside the view:** SCOUT can only record what a camera sees. A line outside of the view never records anyone, and everyone who walks in there is left unregistered.
-- **On the edge:** This works, but half of the band is wasted and there is no allowance for calibration error. A person is usually detected only after most of their body has entered the frame.
-- **Slightly inside:** The band covers the ground where people are first and last detected.
-- **Too far inside:** Crossings are still recorded, but the ground beyond the line is lost to the study, as people outside of the thresholds do not receive an ID.
-
-These percentages describe line position alone and assume an accurate map. If a camera's calibration is off by more than about 1 m near a threshold, recalibrate first. Where that isn't possible, widen the band to 4 m.
-
-## When to use a line and when to use an area
-
-**Use a line where people cross at a predictable place,** such as a path, sidewalk, door, gate, or the side of a camera view.
-
-- Extend the line across the full width of the opening, plus the lawn or planting bed on either side if people can walk around the end.
-- Keep the 3 m band in most cases. Use 4 m where people are small in the view (under about 40 px), as their mapped positions are less steady there.
-
-**Use an area where people appear gradually.** At the far end of a camera's view there is no single point where detection begins. In our 1080p test footage, half of the people walking toward a camera were first detected at about 50 px tall, but some weren't picked up until they were more than 70 px tall. Someone first detected past a line has already missed it. An area captures that entire stretch of ground.
-
-**Keep areas as small as the situation allows.** Inside an entry and exit area, a person who is briefly lost from view is recorded as leaving, and may then be recorded as a new arrival. Do not include benches, tables, queues, or other places where people linger. An area should cover where people arrive, not where they spend time.
-
-## Build a complete boundary
-
-SCOUT joins the thresholds end to end with straight segments to form the boundary of the site. This has several practical consequences:
-
-- **Draw at least three thresholds.** Fewer than three can't enclose a site. Arrivals and departures are then only recorded for people whose tracks begin or end within a threshold.
-- **Place the ends of neighboring lines close together.** Any gap is closed with a straight segment, which can cut across a used space and exclude the people beyond it.
-- **Leave gaps only where people can't pass,** such as along a building face, wall, or dense hedge. Where a solid edge bends, carry a line around the corner so the straight segment doesn't cut through the site.
-- **Draw areas at their true extent.** An entire area counts as part of the site, and lines and areas may touch, overlap, or cross each other.
-- **Cover every way in and out.** Include informal routes such as desire lines across a lawn and gaps in a hedge. A missing entry leaves real arrivals unregistered. A missing exit leaves people "inside" after they have gone, and later arrivals can be given their IDs.
-
-## Overlapping cameras
-
-Thresholds belong to the site and not to any one camera. Draw each entrance once, even when several cameras can see it.
-
-Do not draw a threshold where one camera's view meets another's within the site. People are handed from one camera to the next automatically, and a threshold there would record them as leaving and arriving. If there is a blind gap between cameras, treat it as a threshold only if people can truly enter or leave the site through it.
-
-Where there is a choice, place the threshold where at least one camera sees people at 60 px or taller. A person registered there can be recognized again after a long absence. A smaller person can only be followed by position and timing.
-
-## Direction and names
-
-- **Use two-way thresholds by default.** Nearly every opening in the outdoor built environment is both an entry and an exit. Reserve entry-only and exit-only for places with enforced one-way movement.
-- **Name each threshold for the place it leads to or from** (for example, "Library North Door" or "State St West"). These names appear in the output data and in any maps or charts made from it.
+**How long it takes.** These steps run on an ordinary laptop or desktop computer, with no special graphics card, from the processed position data; video is not needed. On our test laptop the editor page, suggestions included, took about 3 seconds to build for 15 minutes of three cameras, and 16 seconds for four hours (using up to 2.6 GB of memory). An older office computer may take two to three times as long. A few hours of typical activity is plenty for the suggestions, so there is no need to load a whole week. Opening the page and drawing are instant; the aerial photo can take 10 to 20 seconds to load the first time.
 
 ## Check your work
 
-Process the sample footage again with the thresholds in place and reopen the map.
+After saving and processing again, look at where person tracks started on the editor's map:
 
-| What you see | Likely cause | What to change |
+| What you see | Likely cause | What to do |
 |---|---|---|
-| A cluster of unregistered starts near a line | People are first detected past the line | Move the line inward or replace it with an area |
-| Unregistered starts along an undrawn edge | A missing entry | Add a threshold |
-| Unregistered starts in the middle of the site | People lost behind trees, walls, or other people | Not a threshold problem; consider camera placement |
-| A threshold with no arrivals or departures | Outside the view, blocked, or unused | Compare with the footage, then move or remove it |
-| One person "present" for an implausibly long time | A missing exit | Add or widen the exit |
+| Red starts bunched just past a threshold | People are first seen past it. | Accept SCOUT's suggestion, or redraw it farther in. |
+| Red starts along an edge with no threshold | A way in that wasn't drawn. | Add a threshold there. |
+| Red starts scattered in the middle of the site | People hidden behind trees, walls, or crowds. | Not a threshold problem. Consider camera placement. |
+| A threshold with no arrivals or departures | Outside the cameras' views, blocked, or unused. | Check it against *People seen*, then move or remove it. |
 
-### Example: moving a threshold to where people are first seen
+Review the thresholds whenever a camera is moved, a path or door changes, or trees leaf out or drop their leaves, since each changes where people are first seen.
 
-Our Purdue Memorial Union test shows the most common correction. The State Street West threshold was drawn at the street corner, where people truly enter the site. The camera's picture ends about 9 m (30 ft) short of it, so people walking in were already past the threshold when they were first detected. It caught 8% of the arrivals on the main walk.
+---
+
+## Background: how this was tested
+
+*This section is for researchers and reviewers. You don't need it to draw thresholds.*
+
+**Why SCOUT suggests changes instead of asking you to measure.** People are rarely detected right at the edge of a camera's picture: most of a body has to be in view first, and people far from a camera are only picked up once they are large enough. In our test footage the place where people were first seen sat anywhere from on the edge of the picture to about 11 m inside it, depending on the camera, the angle, and what stood in the way. Nobody can judge that on an aerial photo, but the processed footage shows it directly.
+
+**How a suggestion is made** (`threshold_adjust.py`). For every person who walked at least 3 m, SCOUT takes the first and last place they were seen on site. People already on site when the recording started are left out entirely: they say nothing about where people come in. So are last sightings in the recording's final 5 seconds. Places already inside a threshold count as caught. The others go to the nearest threshold within 12 m; farther away, the person was more likely lost and found mid-site. A missed person also counts only if the cameras could not see the ground just beyond them: the next 4 m ahead of a last sighting, or behind a first one, along the way they were walking. Where at least 10 different people were seen on half of that ground, the person was lost by tracking in plain view (in a group, or crossing someone), not hidden from the cameras, and moving the threshold there would turn those tracking losses into false arrivals. If a threshold missed at least five people, the closest 80% of them are covered with a 1.5 m margin and joined into one shape. Places where three or more people sat or stood still for 30 seconds or more are cut back out. A suggestion that would catch fewer than a quarter of the missed people is not offered, and the threshold is left for a person to check.
+
+**Results on two Purdue test sites** (people registered at a threshold, from identity runs on the same footage):
+
+| | Thresholds as first drawn | Adjusted by hand | Every suggestion accepted |
+|---|---|---|---|
+| Memorial Union, 3 cameras, 8 minutes: positions belonging to people who never came in through a threshold | 39% | 27% | 22% |
+| Founders Square, 3 cameras, 15 minutes: the same | 51% | 27% | 25% |
+
+At the Memorial Union, the share of time six people labelled by eye carried the right ID was the same (59%) in all three versions. The suggestions match or slightly beat our own hand adjustments.
+
+**What a reviewer's rejection taught us.** The first version of the rule suggested moving State Street West at the Memorial Union about 9 m into the plaza, and our reviewer rejected it as reaching too far into the site. Most of the people behind it had not been hidden from the cameras at all: they were walking along the main walk and were lost by the tracker about 7 m short of the threshold, on ground where dozens of other people were seen. Moving a threshold to meet such people would turn tracking losses into false arrivals. The rule now ignores people lost on ground the cameras watch well, leaves out everyone already on site when recording starts, and adjusts each threshold only once. State Street West's suggestion shrank to about 5 m, while the four suggestions the reviewer accepted at Founders Square were unchanged. The Memorial Union figure in the table uses the revised rule.
+
+**Line placement relative to a camera's view** (225 arrivals and 222 departures through the sides of five camera views at two sites, 3 m band): a line just outside the picture recorded nobody; on the edge, 94% of arrivals and 98% of departures; 1 to 2 m inside, all of them. This is why the editor reaches into the picture rather than stopping at its edge.
+
+![Threshold placement relative to the camera view](guide_figures/threshold_placement.png)
+
+**An earlier hand adjustment** (State Street West, Memorial Union). The camera's picture ended about 9 m short of the street corner where the threshold was drawn, so it caught 8% of the arrivals on the main walk. Carrying its inner side 2 m into the picture caught 79%; going farther added little. The automatic suggestion now makes this kind of change.
 
 ![State Street West before and after it was carried into the camera's view](guide_figures/threshold_moved_to_view_edge.png)
 
-The same steps apply to any threshold that misses people:
-
-1. **Find the cluster.** On the map, look for red track starts on a path that leads to the threshold. Here, 37 people walking in were first seen by this camera, nearly all within 3 m (10 ft) of each other.
-2. **Find out why they start there.** If the points line up along the edge of a camera's View, the picture ends there. If they are scattered along the path, something is blocking the view or the people are too small to detect.
-3. **Follow the edge of the view, not the street or building.** The edge of a camera's view usually crosses the ground at an angle. Draw the inner side of the area parallel to it.
-4. **Carry the inner side 2 m (6 ft) past that edge.** See the table below.
-5. **Keep the outer side where it was.** The area then covers all of the ground between the true entrance and the place where people appear.
-6. **Process the footage again** and confirm that the red cluster is gone.
-
-| Inner side of the area | Arrivals caught | Departures caught |
-|---|---|---|
-| As drawn, at the street corner | 8% | 7% |
-| On the edge of the view | 18% | 19% |
-| 1 m inside | 71% | 64% |
-| **2 m inside** | **79%** | **75%** |
-| 4 m inside | 84% | 80% |
-| 8 m inside | 95% | 86% |
-
-*Based on 73 arrivals and 88 departures along the main walk.*
-
-Going deeper than 2 m adds little and gives up usable ground. At 8 m, people who were only briefly lost from view began to be recorded as arriving or leaving. The people still missed at 2 m were mostly picked up for the first time farther along the walk by the second camera, which is not a threshold problem.
-
-With this single change, the site's unregistered positions fell from 50% to 34%.
-
-Review thresholds whenever a camera is moved, a path or door changes, or vegetation grows in or drops its leaves, as each of these changes where people are first seen.
+**Limits.** These figures come from three test sites recorded with volunteers' phones over 8 to 15 minutes each. They are test results, not measurements from permanent installations. The rule's settings (3 m, 12 m, 80%, 1.5 m, 30 seconds, 10 people within 4 m) were chosen on this footage and will be checked again on longer recordings from permanent cameras.
