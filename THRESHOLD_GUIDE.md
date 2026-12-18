@@ -12,7 +12,7 @@ Every site needs thresholds, including sites with one camera.
 
 1. **Draw where people really come and go.** Doors, gates, paths, street corners, the edges of lawns and plazas. Draw on the aerial photo by eye. Nothing needs to be measured.
 2. **Let SCOUT check them.** After some footage has been processed, the editor compares your thresholds with where the cameras actually first and last saw people, and suggests changes as orange dashed outlines.
-3. **Accept or reject each suggestion, then save.** You stay in charge: nothing changes unless you accept it. Each threshold gets one suggestion at most. Once you accept one, SCOUT leaves that threshold alone, so you never have to keep re-adjusting.
+3. **Accept or reject each suggestion, then save.** You stay in charge: nothing changes unless you accept it. Thresholds are reviewed once. After you save that review, SCOUT leaves them alone for good, so you never have to keep re-adjusting.
 
 ## Line or area?
 
@@ -54,7 +54,7 @@ After footage has been processed, open the editor again. Each threshold that is 
 | "No change needed" | The cameras first and last saw people on this threshold. | Nothing. |
 | "Cameras first or last saw *N* people just inside it … Suggested shape catches …" | People are being picked up a few steps past your threshold, usually because the camera's picture ends there or something blocks the view. | Click **Show** to look at it. **Accept** if the orange outline covers ground people pass through on their way in or out. **Reject** if it covers a place people use for something else, or reaches farther into the site than a way in really goes. |
 | "… Left out a place where *N* people stayed." | SCOUT found seating or a standing spot and kept it out of the suggestion. | Usually accept. |
-| "SCOUT already adjusted this one." | You accepted a suggestion for it before. | Nothing. If it still looks wrong, redraw it by hand. |
+| "Already reviewed." | You reviewed this threshold before. | Nothing. If it still looks wrong, redraw it by hand. |
 | "… most of that ground is where people sit or stand … Check it by hand." | People are missed here, but the ground they appear on is also where people spend time, so SCOUT won't suggest a shape. | Look at the footage. If people are coming in from somewhere you haven't drawn, add a threshold there. If the seating sits right at the entrance, leave the threshold as drawn. |
 
 After accepting suggestions you can still drag any corner. Save the file when you are done, and process the footage again to see the result.
